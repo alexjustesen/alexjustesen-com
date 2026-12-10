@@ -37,30 +37,31 @@ const fmtDate = (d: Date) =>
     </aside>
 
     <div class="lg:col-span-2">
-      <Terminal id="hire-me" prompt="cat hire-me.txt" heading="Contract work">
+      <Terminal id="work-with-me" prompt="cat work-with-me.txt" heading="Work with me">
     <p class="mb-2">
-      Available for contract work through{' '}
+      I run{' '}
       <a
-        href="https://maltmethod.dev"
+        href={profile.company.url}
         target="_blank"
         rel="noopener noreferrer"
-        data-event="Hire Me: Malt Method (inline)"
+        data-event="Work With Me: Malt Method (inline)"
         class="text-[var(--color-accent)] underline-offset-4 hover:underline"
-        >Malt Method Development LLC</a
-      >.
+        >{profile.company.name}</a
+      >, a technology partner for small and medium businesses.
     </p>
     <p class="text-[var(--color-muted)]">
-      Specializing in the Laravel ecosystem &mdash; web applications for small and medium
-      businesses.
+      We start with how your business actually runs: the processes, handoffs, and
+      bottlenecks. Then we design, build, and support the systems that improve them. Our
+      specialty is the Laravel ecosystem.
     </p>
     <p class="mt-3">
       <a
-        href="https://maltmethod.dev"
+        href={profile.company.url}
         target="_blank"
         rel="noopener noreferrer"
-        data-event="Hire Me: Malt Method (cta)"
+        data-event="Work With Me: Malt Method (cta)"
         class="text-[var(--color-accent)] underline-offset-4 hover:underline"
-        >maltmethod.dev &rarr;</a
+        >Start a conversation at maltmethod.dev &rarr;</a
       >
     </p>
   </Terminal>
