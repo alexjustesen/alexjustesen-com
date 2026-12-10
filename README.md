@@ -35,6 +35,8 @@ Personal website built with [Astro](https://astro.build), [Tailwind CSS](https:/
 npm ci
 ```
 
+`package.json` contains a temporary `overrides` entry that makes Astro's `svgo` dependency use `css-what` ^8.1.0 and `css-select` ^7.0.0. `svgo@4.1.0` still pins vulnerable releases (GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff). Remove the override once an `svgo` release required by Astro depends on patched versions, then confirm `npm audit` stays clean.
+
 ## Develop
 
 ```sh
