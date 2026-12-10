@@ -16,6 +16,7 @@ Personal website built with [Astro](https://astro.build), [Tailwind CSS](https:/
 - **Custom GitHub loader** — `src/lib/github-loader.ts` validates repo metadata before storing it; requests time out after 10 seconds, and any fetch/validation failure fails the build instead of publishing a partial list
 - **Shared profile data** — `src/data/profile.ts` supplies profile details and social links to the page components and API
 - **Uses page** — `/uses` lists hardware, development software, tools, and AI agents from `src/data/uses.ts`, with a manually maintained update date
+- **Laracon funding tracker** — the homepage shows progress toward Laracon US 2027 travel goals from `src/data/laracon.ts`; `src/lib/funding.ts` allocates a manually updated running total across the goals in order
 - **JSON:API profile endpoint** — `GET /api/profile` is prerendered; `public/_headers` preserves its `application/vnd.api+json` media type on Cloudflare, and `public/_redirects` normalizes trailing-slash requests
 - **Typography** — JetBrains Mono loaded via `fontProviders.fontsource()`; only the body weight is preloaded
 - **Images** — the homepage photo uses responsive, prioritized WebP images generated at build time; `/images/profile.webp` remains a stable public URL for the API and social cards
@@ -57,7 +58,7 @@ npm run check
 npm test
 ```
 
-Type checking covers Astro components and TypeScript. Tests cover GitHub loader validation/failures, the profile API representation, and clipboard feedback without making network requests. Content synchronization during `check` and `build` does contact GitHub.
+Type checking covers Astro components and TypeScript. Tests cover GitHub loader validation/failures, the profile API representation, Laracon funding allocation/formatting, and clipboard feedback without making network requests. Content synchronization during `check` and `build` does contact GitHub.
 
 ## Branch workflow and protection
 
@@ -100,6 +101,8 @@ Add project repositories to `src/content/projects/repos.ts` using `owner/repo`, 
 No blog posts are included yet. Create `src/content/blog/` when adding your first Markdown post, with `title`, `pubDate`, and `description` frontmatter; `tags` is optional. Keep IDs/slugs to one path segment for the current `[slug].astro` route. Until posts exist, the blog intentionally shows an empty state and Astro may report empty-collection warnings.
 
 Maintain the `/uses` page in `src/data/uses.ts`. Each category has a unique `id`, a `title`, and items with a `name`, `description`, and optional official `url`. Update `updated` manually using `YYYY-MM-DD` when the setup changes, then rebuild to publish. The date represents a content update, not the latest build.
+
+Maintain the homepage Laracon funding tracker in `src/data/laracon.ts`. Set `raised` to the combined running total from sponsors and ad revenue (whole US dollars), set `updated` to that date (`YYYY-MM-DD`), then rebuild to publish. The total fills goals in array order (ticket → hotel → flight). Percentages round down, so nothing shows 100% until it is fully funded, and the sponsor link becomes a thank-you once every goal is met. A `|` marker on the total bar shows the expected linear pace between `pace.start` ($0) and `pace.deadline` (full total), measured as of the `updated` date rather than the build date. Remove `<LaraconFunding />` from `src/pages/index.astro` after the conference.
 
 ## Preview (production build, locally)
 
@@ -145,7 +148,7 @@ This builds and pushes the Worker (and its static assets) using the settings in 
 |--------|-------------|
 | `dev` | Start Astro dev server |
 | `check` | Synchronize content and type-check Astro/TypeScript |
-| `test` | Run isolated loader, profile API, and clipboard tests |
+| `test` | Run isolated loader, profile API, funding, and clipboard tests |
 | `build` | Type-check and build for production |
 | `preview` | Preview the production build locally with `astro preview` |
 | `deploy` | Type-check, build, and deploy to Cloudflare Workers |
@@ -158,7 +161,7 @@ This builds and pushes the Worker (and its static assets) using the settings in 
 ├── astro.config.mjs         # Astro + Cloudflare adapter + Tailwind Vite plugin + fonts
 ├── wrangler.jsonc           # Cloudflare Workers config (assets, observability)
 ├── public/                  # Static assets copied as-is
-├── tests/                   # Vitest loader, API, and clipboard tests
+├── tests/                   # Vitest loader, API, funding, and clipboard tests
 └── src/
     ├── components/          # Reusable Astro components, including shared ProfileDetails
     ├── content/
@@ -167,11 +170,13 @@ This builds and pushes the Worker (and its static assets) using the settings in 
     │       └── repos.ts     # List of GitHub repo slugs for the custom loader
     ├── content.config.ts    # Astro content collections (blog + projects)
      ├── data/
+     │   ├── laracon.ts       # Laracon trip funding goals and manual running total
      │   ├── profile.ts       # Shared profile details and social links
      │   └── uses.ts          # Uses categories, items, and manual update date
     ├── images/              # Image assets
     ├── layouts/             # Page layouts (Layout.astro)
     ├── lib/
+    │   ├── funding.ts       # Funding goal allocation and formatting helpers
     │   └── github-loader.ts # Custom Astro loader for GitHub repo metadata
     ├── pages/
     │   ├── api/

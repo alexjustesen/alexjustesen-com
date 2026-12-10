@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Terminal from '../components/Terminal.astro';
 import ProfileCard from '../components/ProfileCard.astro';
+import LaraconFunding from '../components/LaraconFunding.astro';
 import { getCollection } from 'astro:content';
 import { profile } from '../data/profile';
 
@@ -63,6 +64,8 @@ const fmtDate = (d: Date) =>
       >
     </p>
   </Terminal>
+
+  <LaraconFunding />
 
   <Terminal prompt="ls projects/" heading="Projects">
     {
