@@ -2,13 +2,19 @@
 interface Props {
   prompt: string;
   heading?: string;
+  /** Fragment identifier so the section can be linked to, e.g. `/#funding`. */
+  id?: string;
 }
 
-const { prompt, heading } = Astro.props;
+const { prompt, heading, id } = Astro.props;
 const Heading = heading ? 'h2' : 'div';
 ---
 
-<section aria-label={heading} class="mb-8 rounded-md border border-[var(--color-border)] bg-black/20">
+<section
+  id={id}
+  aria-label={heading}
+  class="mb-8 scroll-mt-4 rounded-md border border-[var(--color-border)] bg-black/20"
+>
   <header
     class="border-b border-[var(--color-border)] px-4 py-2 text-sm text-[var(--color-muted)]"
   >

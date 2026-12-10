@@ -37,7 +37,7 @@ const fmtDate = (d: Date) =>
     </aside>
 
     <div class="lg:col-span-2">
-      <Terminal prompt="cat hire-me.txt" heading="Contract work">
+      <Terminal id="hire-me" prompt="cat hire-me.txt" heading="Contract work">
     <p class="mb-2">
       Available for contract work through{' '}
       <a
@@ -67,7 +67,7 @@ const fmtDate = (d: Date) =>
 
   <LaraconFunding />
 
-  <Terminal prompt="ls projects/" heading="Projects">
+  <Terminal id="projects" prompt="ls projects/" heading="Projects">
     {
       sortedProjects.length === 0 ? (
         <p class="text-[var(--color-muted)]">No projects to show.</p>
@@ -98,7 +98,7 @@ const fmtDate = (d: Date) =>
     }
   </Terminal>
 
-  <Terminal prompt="cat uses.txt" heading="My setup">
+  <Terminal id="uses" prompt="cat uses.txt" heading="My setup">
     <p class="text-[var(--color-muted)]">
       The hardware, software, and tools I use to build things for the web.
     </p>
@@ -113,7 +113,7 @@ const fmtDate = (d: Date) =>
     </p>
   </Terminal>
 
-  <Terminal prompt="ls blog/ | head -3" heading="Recent blog posts">
+  <Terminal id="blog" prompt="ls blog/ | head -3" heading="Recent blog posts">
     {
       recentPosts.length === 0 ? (
         <p class="text-[var(--color-muted)]">No posts yet.</p>
@@ -145,7 +145,7 @@ const fmtDate = (d: Date) =>
       </p>
     </Terminal>
 
-    <Terminal prompt="ls api/" heading="API endpoints">
+    <Terminal id="api" prompt="ls api/" heading="API endpoints">
       <ul class="space-y-5">
         {apiEndpoints.map((endpoint) => (
           <li>
