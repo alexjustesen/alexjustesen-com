@@ -1,0 +1,126 @@
+---
+import Terminal from './Terminal.astro';
+import { laracon } from '../data/laracon';
+import { allocateFunding, calculatePace, formatUsd, parseDate, progressBar } from '../lib/funding';
+
+const summary = allocateFunding(laracon.raised, laracon.goals);
+const pace = calculatePace({
+  raised: summary.raised,
+  target: summary.target,
+  start: laracon.pace.start,
+  deadline: laracon.pace.deadline,
+  asOf: laracon.updated,
+});
+const showPace = !summary.funded;
+
+const rows = [
+  ...summary.goals.map((goal) => ({ ...goal, marker: undefined, total: false })),
+  {
+    id: 'total',
+    label: 'Total',
+    raised: summary.raised,
+    target: summary.target,
+    percent: summary.percent,
+    funded: summary.funded,
+    marker: showPace ? pace.percent : undefined,
+    total: true,
+  },
+];
+
+const fmtDate = (value: string) =>
+  parseDate(value).toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
+
+const updatedDate = fmtDate(laracon.updated);
+
+const paceSummary = {
+  ahead: `${formatUsd(pace.difference)} ahead`,
+  'on-pace': 'right on pace',
+  behind: `${formatUsd(Math.abs(pace.difference))} behind`,
+}[pace.status];
+---
+
+<Terminal id="funding" prompt="./funding --status laracon-us-2027" heading={`Road to ${laracon.event.name}`}>
+  <p class="mb-2">
+    I'm headed to{' '}
+    <a
+      href={laracon.event.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-event="Laracon: Event"
+      class="text-[var(--color-accent)] underline-offset-4 hover:underline"
+      >{laracon.event.name}</a
+    >{' '}
+    in {laracon.event.location}, {laracon.event.dates}.
+  </p>
+  <p class="mb-4 text-[var(--color-muted)]">
+    The trip is funded by my GitHub sponsors and ad revenue &mdash; here's how close I am.
+  </p>
+
+  <ul class="space-y-1">
+    {
+      rows.map((row) => (
+        <li class:list={[row.total && 'mt-2 border-t border-dashed border-[var(--color-border)] pt-2']}>
+          <div
+            role="progressbar"
+            aria-label={row.label}
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow={row.percent}
+            aria-valuetext={`${formatUsd(row.raised)} of ${formatUsd(row.target)} raised (${row.percent}%)`}
+            class="grid grid-cols-[4rem_auto_3rem] items-baseline gap-x-3 sm:grid-cols-[4rem_auto_3rem_1fr]"
+          >
+            <span class:list={['lowercase', row.total && 'font-semibold']}>{row.label}</span>
+            <span aria-hidden="true" class:list={[row.funded ? 'text-[var(--color-accent)]' : 'text-[var(--color-muted)]']}>
+              <span class="sm:hidden">{progressBar(row.percent, 12, row.marker)}</span>
+              <span class="hidden sm:inline">{progressBar(row.percent, 20, row.marker)}</span>
+            </span>
+            <span class="text-right tabular-nums">{row.percent}%</span>
+            <span class="col-start-2 col-end-4 text-[var(--color-muted)] tabular-nums sm:col-auto">
+              {formatUsd(row.raised)} / {formatUsd(row.target)}
+            </span>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+
+  {
+    showPace && (
+      <p class="mt-3 text-[var(--color-muted)]">
+        <span aria-hidden="true" class="text-[var(--color-fg)]">|</span> pace &mdash; {formatUsd(pace.expected)} expected by{' '}
+        {updatedDate},{' '}
+        <span class:list={[pace.status === 'behind' ? 'text-[var(--color-fg)]' : 'text-[var(--color-accent)]']}>
+          {paceSummary}
+        </span>{' '}
+        <span class="text-xs">(full total by {fmtDate(laracon.pace.deadline)})</span>
+      </p>
+    )
+  }
+
+  <p class="mt-4 text-xs text-[var(--color-muted)]">
+    # last updated <time datetime={laracon.updated}>{updatedDate}</time>
+  </p>
+
+  <p class="mt-3">
+    {
+      summary.funded ? (
+        <span>Fully funded &mdash; thank you to every sponsor!</span>
+      ) : (
+        <a
+          href={laracon.sponsorUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-event="Laracon: Sponsor"
+          class="text-[var(--color-accent)] underline-offset-4 hover:underline"
+        >
+          sponsor me on GitHub <span class="text-[var(--color-muted)]">(help me get there)</span> &rarr;
+        </a>
+      )
+    }
+  </p>
+</Terminal>

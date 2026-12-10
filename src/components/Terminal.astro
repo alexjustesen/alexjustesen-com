@@ -2,22 +2,40 @@
 interface Props {
   prompt: string;
   heading?: string;
+  /** Fragment identifier so the section can be linked to, e.g. `/#funding`. */
+  id?: string;
 }
 
-const { prompt, heading } = Astro.props;
+const { prompt, heading, id } = Astro.props;
 const Heading = heading ? 'h2' : 'div';
 ---
 
-<section aria-label={heading} class="mb-8 rounded-md border border-[var(--color-border)] bg-black/20">
+<section
+  id={id}
+  aria-label={heading}
+  class="mb-8 scroll-mt-4 rounded-md border border-[var(--color-border)] bg-black/20"
+>
   <header
-    class="border-b border-[var(--color-border)] px-4 py-2 text-sm text-[var(--color-muted)]"
+    class="flex items-baseline justify-between gap-4 border-b border-[var(--color-border)] px-4 py-2 text-sm text-[var(--color-muted)]"
   >
-    <Heading class="font-normal">
+    <Heading class="min-w-0 font-normal">
       <span aria-hidden={heading ? 'true' : undefined}>
         <span class="text-[var(--color-accent)]">$</span>{' '}<span>{prompt}</span>
       </span>
       {heading && <span class="sr-only">{heading}</span>}
     </Heading>
+    {
+      id && (
+        <a
+          href={`#${id}`}
+          aria-label={`Link to ${heading ?? 'this'} section`}
+          title={`Link to ${heading ?? 'this'} section`}
+          class="shrink-0 hover:text-[var(--color-accent)] focus-visible:text-[var(--color-accent)]"
+        >
+          #
+        </a>
+      )
+    }
   </header>
   <div class="px-4 py-4 text-sm leading-relaxed">
     <slot />

@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Terminal from '../components/Terminal.astro';
 import ProfileCard from '../components/ProfileCard.astro';
+import LaraconFunding from '../components/LaraconFunding.astro';
 import { getCollection } from 'astro:content';
 import { profile } from '../data/profile';
 
@@ -36,35 +37,38 @@ const fmtDate = (d: Date) =>
     </aside>
 
     <div class="lg:col-span-2">
-      <Terminal prompt="cat hire-me.txt" heading="Contract work">
+      <Terminal id="work-with-me" prompt="cat work-with-me.txt" heading="Work with me">
     <p class="mb-2">
-      Available for contract work through{' '}
+      I run{' '}
       <a
-        href="https://maltmethod.dev"
+        href={profile.company.url}
         target="_blank"
         rel="noopener noreferrer"
-        data-event="Hire Me: Malt Method (inline)"
+        data-event="Work With Me: Malt Method (inline)"
         class="text-[var(--color-accent)] underline-offset-4 hover:underline"
-        >Malt Method Development LLC</a
-      >.
+        >{profile.company.name}</a
+      >, a technology partner for small and medium businesses.
     </p>
     <p class="text-[var(--color-muted)]">
-      Specializing in the Laravel ecosystem &mdash; web applications for small and medium
-      businesses.
+      We start with how your business actually runs: the processes, handoffs, and
+      bottlenecks. Then we design, build, and support the systems that improve them. Our
+      specialty is the Laravel ecosystem.
     </p>
     <p class="mt-3">
       <a
-        href="https://maltmethod.dev"
+        href={profile.company.url}
         target="_blank"
         rel="noopener noreferrer"
-        data-event="Hire Me: Malt Method (cta)"
+        data-event="Work With Me: Malt Method (cta)"
         class="text-[var(--color-accent)] underline-offset-4 hover:underline"
-        >maltmethod.dev &rarr;</a
+        >Start a conversation at maltmethod.dev &rarr;</a
       >
     </p>
   </Terminal>
 
-  <Terminal prompt="ls projects/" heading="Projects">
+  <LaraconFunding />
+
+  <Terminal id="projects" prompt="ls projects/" heading="Projects">
     {
       sortedProjects.length === 0 ? (
         <p class="text-[var(--color-muted)]">No projects to show.</p>
@@ -95,7 +99,7 @@ const fmtDate = (d: Date) =>
     }
   </Terminal>
 
-  <Terminal prompt="cat uses.txt" heading="My setup">
+  <Terminal id="uses" prompt="cat uses.txt" heading="My setup">
     <p class="text-[var(--color-muted)]">
       The hardware, software, and tools I use to build things for the web.
     </p>
@@ -110,7 +114,7 @@ const fmtDate = (d: Date) =>
     </p>
   </Terminal>
 
-  <Terminal prompt="ls blog/ | head -3" heading="Recent blog posts">
+  <Terminal id="blog" prompt="ls blog/ | head -3" heading="Recent blog posts">
     {
       recentPosts.length === 0 ? (
         <p class="text-[var(--color-muted)]">No posts yet.</p>
@@ -142,7 +146,7 @@ const fmtDate = (d: Date) =>
       </p>
     </Terminal>
 
-    <Terminal prompt="ls api/" heading="API endpoints">
+    <Terminal id="api" prompt="ls api/" heading="API endpoints">
       <ul class="space-y-5">
         {apiEndpoints.map((endpoint) => (
           <li>

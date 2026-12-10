@@ -3,7 +3,15 @@ import { profile } from '../data/profile';
 ---
 
 <p class="mb-2">
-  <span class="text-[var(--color-accent)]">{profile.name}</span> &mdash; {profile.role}.
+  <span class="text-[var(--color-accent)]">{profile.name}</span> &mdash; {profile.title} of{' '}
+  <a
+    href={profile.company.url}
+    target="_blank"
+    rel="noopener noreferrer"
+    data-event="Profile: Malt Method"
+    class="text-[var(--color-accent)] underline-offset-4 hover:underline"
+    >{profile.company.name}</a
+  >.
 </p>
 <p class="mb-3 text-[var(--color-muted)]">{profile.bio}</p>
 <ul class="flex flex-wrap gap-x-4 gap-y-1 text-[var(--color-muted)]">

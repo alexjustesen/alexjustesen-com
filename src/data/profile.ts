@@ -1,9 +1,14 @@
+const title = 'founder';
+const company = { name: 'Malt Method Development', url: 'https://maltmethod.dev' } as const;
+
 export const profile = {
   id: 'alex-justesen',
   name: 'alex justesen',
   displayName: 'Alex Justesen',
-  role: 'software engineer',
-  bio: 'I build things for the web, occasionally write about it, and drink good beer.',
+  title,
+  company,
+  role: `${title} of ${company.name}`,
+  bio: 'I help businesses untangle how they operate and build the software to run it. I occasionally write about it and drink good beer.',
   image: '/images/profile.webp',
   socials: [
     { name: 'github', label: 'GitHub', url: 'https://github.com/alexjustesen' },
